@@ -50,6 +50,9 @@ class SlapDetector: ObservableObject {
     @Published var dischargingSound: String {
         didSet { UserDefaults.standard.set(dischargingSound, forKey: "dischargingSound") }
     }
+    @Published var volume: Double {
+        didSet { UserDefaults.standard.set(volume, forKey: "masterVolume") }
+    }
     
     private var powerRunLoopSource: CFRunLoopSource?
     private var lastPowerState: Bool = false
@@ -108,6 +111,9 @@ class SlapDetector: ObservableObject {
             self.dischargingSound = savedDSound
         } else { self.dischargingSound = "Submarine" }
         
+        let savedVolume = UserDefaults.standard.double(forKey: "masterVolume")
+        self.volume = savedVolume > 0 ? savedVolume : 0.8
+        
         loadCustomSounds()
         startListening()
         startPowerObserver()
@@ -162,13 +168,16 @@ class SlapDetector: ObservableObject {
     }
     
     func playSound(name: String) {
+        let vol = Float(self.volume)
         DispatchQueue.main.async {
             if self.customSounds.contains(name) {
                 let url = self.customSoundsURL.appendingPathComponent(name)
                 if let sound = NSSound(contentsOf: url, byReference: false) {
+                    sound.volume = vol
                     sound.play()
                 } else { NSSound.beep() }
             } else if let sound = NSSound(named: NSSound.Name(name)) {
+                sound.volume = vol
                 sound.play()
             } else {
                 NSSound.beep()
@@ -203,6 +212,7 @@ class SlapDetector: ObservableObject {
                     let randomSound = self.sexySounds.randomElement()!
                     let url = self.sexySoundsURL.appendingPathComponent(randomSound)
                     if let sound = NSSound(contentsOf: url, byReference: false) {
+                        sound.volume = Float(self.volume)
                         sound.play()
                         return
                     }
@@ -373,6 +383,19 @@ struct OpenSlapApp: App {
                         .tint(.blue)
                 }
                 .padding(.vertical, 4)
+                
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack {
+                        Text("Volume")
+                        Spacer()
+                        Text(String(format: "%.0f%%", detector.volume * 100))
+                            .monospacedDigit()
+                    }
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+                    
+                    Slider(value: $detector.volume, in: 0.0...1.0)
+                }
                 
                 VStack(alignment: .leading, spacing: 4) {
                     HStack {
