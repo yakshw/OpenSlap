@@ -34,3 +34,16 @@ Click on the **Open Custom Sounds Folder** link right from the app settings menu
 ## 📝 License
 MIT License. Feel free to fork, customize, and hit your laptop as hard as you want! 
 *(Disclaimer: Neither the original creator nor contributors are responsible for any broken MacBook components or screens. Slap responsibly!)*
+
+## 🙏 Acknowledgements
+
+OpenSlap was built on the shoulders of giants. Big thanks to these open-source projects that made the low-level sensor reverse-engineering possible:
+
+| Project | What we learned from it |
+|---------|--------------------------|
+| [olvvier/apple-silicon-accelerometer](https://github.com/olvvier/apple-silicon-accelerometer) | Full breakdown of how `AppleSPUHIDDevice` works, IOKit HID callback registration, and raw byte offsets for X/Y/Z accelerometer data |
+| [taigrr/spank](https://github.com/taigrr/spank) | Proof-of-concept slap detection using Apple Silicon accelerometer via IOKit HID |
+| [pirate/mac-hardware-toys](https://github.com/pirate/mac-hardware-toys) | Broad reference for reading accelerometer, fan speed, and other sensor data programmatically on macOS |
+| [SlapMac](https://slapmac.com/) | Original inspiration for the concept |
+
+Also a great read: [Your MacBook has an accelerometer and you can read it in real time](https://medium.com/@oli.bourbonnais/your-macbook-has-an-accelerometer-and-you-can-read-it-in-real-time-in-python-28d9395fb180) by Olivier Bourbonnais.
