@@ -14,8 +14,8 @@ mkdir -p "${MACOS_DIR}"
 mkdir -p "${CONTENTS_DIR}/Resources"
 
 echo "Copying App Icon..."
-cp AppIcon.png "${CONTENTS_DIR}/Resources/" || true
-cp AppIcon.icns "${CONTENTS_DIR}/Resources/" || true
+[ -f AppIcon.png ] && cp AppIcon.png "${CONTENTS_DIR}/Resources/"
+[ -f AppIcon.icns ] && cp AppIcon.icns "${CONTENTS_DIR}/Resources/"
 
 echo "Compiling Swift Application..."
 swiftc OpenSlapApp.swift -o "${MACOS_DIR}/${APP_NAME}" -target arm64-apple-macos13.0 -parse-as-library

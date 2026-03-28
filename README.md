@@ -1,5 +1,7 @@
 # ✋ OpenSlap
 
+![OpenSlap Screenshot](screenshot.png)
+
 **OpenSlap** is a free, modern, open-source, and highly customizable macOS utility that playfully turns your MacBook into an interactive soundboard. It uses your Apple Silicon MacBook's built-in accelerometer (via low-level `IOKit` HID streams) to detect physical taps or "slaps" on your laptop's casing and trigger sound effects!
 
 Consider it a 100% free, flexible, and powerful open-source alternative to apps like Slapmac.
